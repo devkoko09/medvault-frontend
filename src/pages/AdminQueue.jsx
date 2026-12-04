@@ -19,6 +19,8 @@ const PILL = {
   rejected: { label: 'Rejected', cls: 'bg-red-100 text-red-800' },
 }
 
+const UNKNOWN = { label: 'Unknown', cls: 'bg-gray-100 text-gray-700' }
+
 const DOC_LABEL = {
   premises_licence: 'Premises licence',
   pharmacist_annual_licence: "Pharmacist's annual licence",
@@ -82,7 +84,7 @@ function Detail({ org }) {
             {org.type} · Submitted {dateTime(org.submittedAt)}
           </p>
         </div>
-        <span className={`text-xs px-2 py-0.5 rounded ${PILL[org.status].cls}`}>{PILL[org.status].label}</span>
+        <span className={`text-xs px-2 py-0.5 rounded ${(PILL[org.status] || UNKNOWN).cls}`}>{(PILL[org.status] || UNKNOWN).label}</span>
       </div>
 
       <h3 className="font-semibold mt-6 mb-3 text-sm">Organisation</h3>
@@ -285,8 +287,8 @@ export default function AdminQueue() {
                         {o.type} · {o.address?.state} · {ago(o.submittedAt)}
                       </p>
                     </div>
-                    <span className={`text-xs px-2 py-0.5 rounded shrink-0 ${PILL[o.status].cls}`}>
-                      {PILL[o.status].label}
+                    <span className={`text-xs px-2 py-0.5 rounded shrink-0 ${(PILL[o.status] || UNKNOWN).cls}`}>
+                      {(PILL[o.status] || UNKNOWN).label}
                     </span>
                   </button>
                 </li>
