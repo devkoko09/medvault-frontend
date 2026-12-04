@@ -173,7 +173,7 @@ function Detail({ org }) {
         <>
           <h3 className="font-semibold mt-6 mb-3 text-sm">Reviewer checklist</h3>
           <ul className="space-y-2">
-            {checklist((item, i) => (
+            {checklist.map((item, i) => (
               <li key={item.label}>
                 <label className="flex gap-2 items-center text-sm cursor-pointer">
                   <input
