@@ -6,6 +6,7 @@ import { useRegister } from '../store/registerStore'
 import Field from '../components/Field'
 import FileField from '../components/FileField'
 import PasswordField from '../components/PasswordField'
+import Logo from '../components/Logo'
 
 const Section = ({ title, hint, children }) => (
     <section className="py-5 border-t first:border-t-0">
@@ -52,7 +53,7 @@ export default function RegisterDetails() {
 
     return (
         <div className="min-h-screen bg-slate-100 pb-12">
-            <header className="bg-white border-b px-6 py-4 text-sm font-semibold">MedVault</header>
+            <header className="bg-white border-b px-6 py-4 text-sm font-semibold"><Logo /></header>
 
             <form onSubmit={submit} className="max-w-3xl mx-auto mt-8 bg-white rounded-xl shadow-sm p-8">
                 <h1 className="text-2xl font-bold">Register your {isPharmacy ? 'pharmacy' : 'hospital'}</h1>

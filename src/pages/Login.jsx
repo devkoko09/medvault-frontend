@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../store/authStore'
 import { roleHome } from '../api/roles'
+import Logo from '../components/Logo'
 
 export default function Login() {
   const { user, login } = useAuth()
@@ -32,15 +33,14 @@ export default function Login() {
   }
 
   const input = (bad) =>
-    `w-full border rounded-md px-3 py-2 text-sm outline-none focus:border-blue-600 ${
-      bad ? 'border-red-400' : 'border-gray-300'
+    `w-full border rounded-md px-3 py-2 text-sm outline-none focus:border-blue-600 ${bad ? 'border-red-400' : 'border-gray-300'
     }`
 
   return (
     <div className="min-h-screen grid lg:grid-cols-[1.1fr_1.5fr]">
       {/* Left navy panel */}
       <aside className="hidden lg:flex flex-col justify-between bg-[#0f2236] text-white p-12">
-        <p className="font-semibold">MedVault</p>
+        <Logo className="text-white" />
         <div>
           <h2 className="text-4xl font-bold leading-tight">
             Find the rare medicine your patient needs, in stock today.

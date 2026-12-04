@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import { useAuth } from '../store/authStore'
 import LogoutButton from './LogoutButton'
+import Logo from './Logo'
 
 const TABS = {
   pharmacy: [
@@ -22,7 +23,7 @@ export default function OrgHeader({ org }) {
   return (
     <header className="bg-white border-b px-6 py-3 flex items-center justify-between">
       <div className="flex items-center gap-6">
-        <span className="font-semibold">MedVault</span>
+        <Logo/>
         <nav className="flex gap-1">
           {TABS[org.type].map((t) => (
             <NavLink key={t.to} to={t.to} end={t.end} className={tab}>

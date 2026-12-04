@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useAuth } from '../store/authStore'
 import { useAdmin } from '../store/adminStore'
 import LogoutButton from '../components/LogoutButton'
+import Logo from '../components/Logo'
 
 
 
@@ -239,7 +240,7 @@ export default function AdminQueue() {
     <div className="min-h-screen bg-slate-100">
       <header className="bg-white border-b px-6 py-4 flex justify-between items-center text-sm">
         <span className="font-semibold">
-          MedVault <span className="ml-2 text-xs bg-gray-900 text-white px-1.5 py-0.5 rounded">Admin</span>
+          <Logo /> <span className="ml-2 text-xs bg-gray-900 text-white px-1.5 py-0.5 rounded">Admin</span>
         </span>
         <span className="text-gray-500">
           {user.name} ·{' '}

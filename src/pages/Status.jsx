@@ -5,6 +5,7 @@ import { useOrg } from '../store/orgStore'
 import Field from '../components/Field'
 import FileField from '../components/FileField'
 import LogoutButton from '../components/LogoutButton'
+import Logo from '../components/Logo'
 
 const fmt = (d) =>
   new Date(d).toLocaleString('en-NG', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
@@ -136,7 +137,7 @@ export default function Status() {
   return (
     <div className="min-h-screen bg-slate-100">
       <header className="bg-white border-b px-6 py-4 flex justify-between items-center text-sm">
-        <span className="font-semibold">MedVault</span>
+        <Logo />
         <LogoutButton className="text-blue-600" />
       </header>
 

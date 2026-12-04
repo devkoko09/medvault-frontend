@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useRegister } from '../store/registerStore'
+import Logo from '../components/Logo'
 
 const OPTIONS = [
   {
@@ -23,7 +24,7 @@ export default function Register() {
   return (
     <div className="min-h-screen bg-slate-100">
       <header className="bg-white border-b px-6 py-4 flex justify-between text-sm">
-        <span className="font-semibold">MedVault</span>
+        <Logo />
         <span className="text-gray-500">
           Already registered? <Link to="/login" className="text-blue-600 font-medium">Log in</Link>
         </span>
