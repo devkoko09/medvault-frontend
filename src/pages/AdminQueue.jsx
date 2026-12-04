@@ -3,6 +3,8 @@ import { useAuth } from '../store/authStore'
 import { useAdmin } from '../store/adminStore'
 import LogoutButton from '../components/LogoutButton'
 
+
+
 const TABS = [
   { key: 'under_review', label: 'Pending' },
   { key: 'needs_info', label: 'Needs info' },
@@ -47,7 +49,8 @@ const Row = ({ label, value }) => (
 function Detail({ org }) {
   const review = useAdmin((s) => s.review)
   const unlockAdmin = useAdmin((s) => s.unlockAdmin)
-  const [checked, setChecked] = useState(org.reviewChecklist.map((i) => i.checked))
+  const checklist = org.reviewChecklist || []
+  const [checked, setChecked] = useState(checklist.map((i) => i.checked))
   const [note, setNote] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -55,7 +58,7 @@ function Detail({ org }) {
   const isPharmacy = org.type === 'pharmacy'
   const expiry = org.licenceExpiry || org.registrationExpiry
   const reviewable = ['under_review', 'needs_info'].includes(org.status)
-  const allTicked = checked.every(Boolean)
+  const allTicked = checked.length > 0 && checked.every(Boolean)
 
   async function act(action) {
     setError('')
@@ -137,7 +140,7 @@ function Detail({ org }) {
       </div>
 
       <ul className="mt-4 space-y-2">
-        {org.documents.map((d) => (
+        {(org.documents || []).map((d) => (
           <li key={d._id} className="flex justify-between items-center border rounded-md px-4 py-3 text-sm">
             <div>
               <p className="font-medium">{DOC_LABEL[d.kind] || d.kind}</p>
@@ -168,7 +171,7 @@ function Detail({ org }) {
         <>
           <h3 className="font-semibold mt-6 mb-3 text-sm">Reviewer checklist</h3>
           <ul className="space-y-2">
-            {org.reviewChecklist.map((item, i) => (
+            {checklist((item, i) => (
               <li key={item.label}>
                 <label className="flex gap-2 items-center text-sm cursor-pointer">
                   <input
