@@ -3,13 +3,13 @@ import { useState } from 'react'
 export default function FileField({ label, name, required = true }) {
   const [file, setFile] = useState(null)
   return (
-    <label className="block border-2 border-dashed border-gray-300 rounded-lg p-4 text-center cursor-pointer hover:border-blue-400 bg-slate-50">
+    <label className="relative block border-2 border-dashed border-gray-300 rounded-lg p-4 text-center cursor-pointer hover:border-blue-400 bg-slate-50">
       <input
         type="file"
         name={name}
         required={required}
         accept=".pdf,.jpg,.jpeg,.png"
-        className="hidden"
+        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
         onChange={(e) => setFile(e.target.files[0] || null)}
       />
       <span className="block text-blue-600 text-lg">↑</span>

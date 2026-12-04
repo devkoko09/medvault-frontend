@@ -25,6 +25,10 @@ export default function RegisterDetails() {
 
     async function submit(e) {
         e.preventDefault()
+        if (!e.currentTarget.checkValidity()) {
+            e.currentTarget.reportValidity()
+            return
+        }
         setError('')
         const form = e.currentTarget
         const data = new FormData(form)
