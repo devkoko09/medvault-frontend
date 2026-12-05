@@ -238,13 +238,13 @@ export default function AdminQueue() {
 
   return (
     <div className="min-h-screen bg-slate-100">
-      <header className="bg-white border-b px-6 py-4 flex justify-between items-center text-sm">
-        <span className="font-semibold">
-          <Logo /> <span className="ml-2 text-xs bg-gray-900 text-white px-1.5 py-0.5 rounded">Admin</span>
+      <header className="bg-white border-b px-4 sm:px-6 py-4 flex justify-between items-center gap-3 text-sm sticky top-0 z-40">
+        <span className="flex items-center gap-2 font-semibold whitespace-nowrap">
+          <Logo /> <span className="text-xs bg-gray-900 text-white px-1.5 py-0.5 rounded">Admin</span>
         </span>
-        <span className="text-gray-500">
-          {user.name} ·{' '}
-          <LogoutButton className="text-blue-600" />
+        <span className="text-gray-500 flex items-center gap-2 min-w-0">
+          <span className="hidden sm:inline truncate">{user.name}</span>
+          <LogoutButton className="text-blue-600 whitespace-nowrap" />
         </span>
       </header>
 

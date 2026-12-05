@@ -38,7 +38,7 @@ export default function Staff() {
   }
 
   return (
-    <main className="max-w-5xl mx-auto p-6">
+    <main className="max-w-5xl mx-auto p-4 sm:p-6">
       <div className="flex justify-between items-start flex-wrap gap-4">
         <div>
           <h1 className="text-2xl font-bold">Staff</h1>

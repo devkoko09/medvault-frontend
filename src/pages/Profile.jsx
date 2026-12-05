@@ -179,7 +179,7 @@ export default function Profile() {
   if (!profile) return <p className="p-8 text-gray-500">Loading...</p>
 
   return (
-    <main className="max-w-3xl mx-auto p-6 pb-12">
+    <main className="max-w-3xl mx-auto p-4 sm:p-6 pb-12">
       <h1 className="text-2xl font-bold">Profile</h1>
       <AccountCard profile={profile} />
       <PasswordCard />

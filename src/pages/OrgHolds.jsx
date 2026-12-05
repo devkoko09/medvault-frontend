@@ -137,7 +137,7 @@ function PharmacyHolds() {
   }
 
   return (
-    <main className="max-w-5xl mx-auto p-6">
+    <main className="max-w-5xl mx-auto p-4 sm:p-6">
       <h1 className="text-2xl font-bold">Hold requests</h1>
       <p className="text-sm text-gray-500 mb-5">
         Accepting reserves the stock for 24 hours. The patient collects with the code, their PIN and photo ID.
