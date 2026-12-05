@@ -6,6 +6,7 @@ import Field from '../components/Field'
 import FileField from '../components/FileField'
 import LogoutButton from '../components/LogoutButton'
 import Logo from '../components/Logo'
+import Spinner from '../components/Spinner'
 
 const fmt = (d) =>
   new Date(d).toLocaleString('en-NG', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
@@ -128,7 +129,7 @@ export default function Status() {
     load()
   }, [load])
 
-  if (loading) return <p className="p-8 text-gray-500">Loading...</p>
+  if (loading) return <Spinner full/>
   if (error || !org) return <p className="p-8 text-red-600">{error || 'Could not load your submission'}</p>
 
   const b = BANNER[org.status]

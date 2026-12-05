@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { api } from '../api/client'
 import { useStock } from '../store/stockStore'
 import Modal from './Modal'
+import Spinner from './Spinner'
 
 const RESULT = {
   ready: { label: 'Ready', cls: 'text-green-700 bg-green-100' },
@@ -77,7 +78,7 @@ export default function CsvModal({ onClose }) {
         <input ref={inputRef} type="file" accept=".csv" className="hidden" onChange={pick} />
       </div>
 
-      {busy && !preview && <p className="text-sm text-gray-500 mt-4">Reading file...</p>}
+      {busy && !preview && <Spinner />}
       {error && <p className="mt-4 rounded-md bg-red-50 border border-red-200 text-red-700 text-sm p-3">{error}</p>}
 
       {preview && (

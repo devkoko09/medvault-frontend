@@ -5,6 +5,7 @@ import { useAuth } from '../store/authStore'
 import { useOrg } from '../store/orgStore'
 import Field from '../components/Field'
 import PasswordField from '../components/PasswordField'
+import Spinner from '../components/Spinner'
 
 function Card({ title, hint, children }) {
   return (
@@ -176,7 +177,7 @@ export default function Profile() {
   }, [])
 
   if (error) return <p className="p-8 text-red-600">{error}</p>
-  if (!profile) return <p className="p-8 text-gray-500">Loading...</p>
+  if (!profile) return <Spinner /> 
 
   return (
     <main className="max-w-3xl mx-auto p-4 sm:p-6 pb-12">

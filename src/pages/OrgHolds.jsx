@@ -4,6 +4,7 @@ import { useHolds } from '../store/holdStore'
 import { ago, naira } from '../utils/format'
 import DeclineModal from '../components/DeclineModal'
 import CollectModal from '../components/CollectModal'
+import Spinner from '../components/Spinner'
 
 const STATUS = {
   requested: { label: 'Waiting for pharmacy', cls: 'bg-amber-100 text-amber-800' },
@@ -56,7 +57,7 @@ function HospitalHolds() {
       </div>
 
       {error && <p className="text-sm text-red-600 mb-3">{error}</p>}
-      {loading && holds.length === 0 && <p className="text-sm text-gray-500">Loading...</p>}
+      {loading && holds.length === 0 && <Spinner />}
       {!loading && holds.length === 0 && (
         <div className="bg-white rounded-xl shadow-sm p-8 text-center text-sm text-gray-500">No holds here yet.</div>
       )}

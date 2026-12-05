@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useAuth } from '../store/authStore'
 import { useStaff } from '../store/staffStore'
 import AddStaffModal from '../components/AddStaffModal'
+import Spinner from '../components/Spinner'
 
 const ROLE = {
   org_admin: { label: 'Admin', cls: 'bg-blue-100 text-blue-800' },
@@ -64,7 +65,7 @@ export default function Staff() {
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan="5" className="p-6 text-center text-sm text-gray-500">Loading...</td></tr>
+              <tr><td colSpan="5"><Spinner /></td></tr>
             ) : (
               staff.map((s) => (
                 <tr key={s._id} className="border-t text-sm">

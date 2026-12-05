@@ -4,6 +4,7 @@ import { ago, naira } from '../utils/format'
 import Modal from '../components/Modal'
 import Field from '../components/Field'
 import PasswordField from '../components/PasswordField'
+import Spinner from '../components/Spinner'
 
 function HoldModal({ item, onClose }) {
   const place = useHolds((s) => s.place)
@@ -112,7 +113,7 @@ export default function HospitalSearch() {
       />
 
       {searchError && <p className="mt-3 text-sm text-red-600">{searchError}</p>}
-      {searching && <p className="mt-4 text-sm text-gray-500">Searching...</p>}
+      {searching && <Spinner label='Searching'/>}
 
       {!searching && searched && text.trim().length >= 2 && results.length === 0 && (
         <div className="mt-6 bg-white rounded-xl shadow-sm p-8 text-center text-sm text-gray-500">

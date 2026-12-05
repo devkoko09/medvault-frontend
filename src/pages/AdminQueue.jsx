@@ -3,6 +3,7 @@ import { useAuth } from '../store/authStore'
 import { useAdmin } from '../store/adminStore'
 import LogoutButton from '../components/LogoutButton'
 import Logo from '../components/Logo'
+import Spinner from '../components/Spinner'
 
 
 
@@ -270,7 +271,7 @@ export default function AdminQueue() {
 
           {error && <p className="text-sm text-red-600 mb-2">{error}</p>}
           {listLoading ? (
-            <p className="text-sm text-gray-500">Loading...</p>
+            <Spinner />
           ) : list.length === 0 ? (
             <p className="text-sm text-gray-500">Nothing here.</p>
           ) : (
@@ -300,7 +301,7 @@ export default function AdminQueue() {
 
         {/* Right: detail */}
         <section>
-          {detailLoading && <p className="text-sm text-gray-500">Loading...</p>}
+          {detailLoading && <Spinner />}
           {!selectedId && !detailLoading && (
             <div className="bg-white rounded-xl shadow-sm p-10 text-center text-sm text-gray-500">
               Select an organisation to review it.

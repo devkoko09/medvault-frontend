@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useStock } from '../store/stockStore'
 import AddMedicineModal from '../components/AddMedicineModal'
 import CsvModal from '../components/CsvModal'
+import Spinner from '../components/Spinner'
 
 const STATUS = {
   in_stock: { label: 'In stock', cls: 'bg-green-100 text-green-800' },
@@ -194,7 +195,7 @@ export default function Stock({ org }) {
               </thead>
               <tbody>
                 {loading && items.length === 0 ? (
-                  <tr><td colSpan="6" className="p-6 text-center text-sm text-gray-500">Loading...</td></tr>
+                  <tr><td colSpan="6"><Spinner /></td></tr>
                 ) : items.length === 0 ? (
                   <tr><td colSpan="6" className="p-6 text-center text-sm text-gray-500">No medicines here yet. Add one or upload a CSV.</td></tr>
                 ) : (
