@@ -21,6 +21,27 @@ export default function App() {
         restore()
     }, [restore])
 
+    useEffect(() => {
+        async function check() {
+            if (document.visibilityState !== 'visible') return
+            const current = useAuth.getState().user
+            if (!current) return
+            try {
+                const me = await api('/auth/me')
+                if (me.id !== current.id) window.location.reload() // someone else logged in
+            } catch {
+                window.location.reload() // session ended; the reload sends them to login
+            }
+        }
+
+        window.addEventListener('focus', check)
+        document.addEventListener('visibilitychange', check)
+        return () => {
+            window.removeEventListener('focus', check)
+            document.removeEventListener('visibilitychange', check)
+        }
+    }, [])
+
     return (
         <BrowserRouter>
             <LogoutOverlay />
